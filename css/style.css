@@ -316,7 +316,9 @@ h2::after {
     height: 150px;
 
     border-radius: 50%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
+    padding: 20px;
 
     background-color: var(--primary-light);
     border: 3px solid var(--border-color);
