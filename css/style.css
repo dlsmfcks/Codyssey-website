@@ -734,3 +734,31 @@ footer a:hover {
     object-position: center;
     border-radius: 50%;
 }
+
+/* 원형 프로필 배경 */
+.profile-frame {
+    width: 150px;
+    height: 150px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--primary-light);
+    border: 3px solid var(--border-color);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* 프로필 이미지 */
+#about .profile-frame img {
+    width: 90px;
+    height: 90px;
+
+    padding: 0;
+    border: none;
+    border-radius: 0;
+
+    background-color: transparent;
+    object-fit: contain;
+}
