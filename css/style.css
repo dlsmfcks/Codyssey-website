@@ -291,7 +291,7 @@ h2::after {
     padding-bottom: 16px;
 }
 
-/* 자기소개와 Skills를 담는 카드 */
+/* 자기소개 전체 카드 */
 .about-card {
     padding: 28px;
 
@@ -302,6 +302,7 @@ h2::after {
     box-shadow: var(--shadow);
 }
 
+/* 프로필과 자기소개 배치 */
 .about-content {
     display: flex;
     flex-direction: column;
@@ -311,18 +312,36 @@ h2::after {
     text-align: center;
 }
 
-#about img {
+/* 원형 프로필 배경 */
+.profile-frame {
     width: 150px;
     height: 150px;
 
-    border-radius: 50%;
-    object-fit: contain;
-    object-position: center;
-    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
     background-color: var(--primary-light);
     border: 3px solid var(--border-color);
+    border-radius: 50%;
+
     flex-shrink: 0;
+}
+
+/* 프로필 이미지 자체는 자르지 않음 */
+.profile-frame img {
+    display: block;
+
+    width: 90px;
+    height: 90px;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* 자기소개 텍스트 */
+.about-text {
+    min-width: 0;
 }
 
 .about-text h3 {
@@ -338,7 +357,6 @@ h2::after {
     margin-top: 12px;
     line-height: 1.8;
 }
-
 
 /* =========================
    8. Skills
@@ -670,9 +688,14 @@ footer a:hover {
         font-size: 32px;
     }
 
-    #about img {
+    .profile-frame {
         width: 180px;
         height: 180px;
+    }
+
+    .profile-frame img {
+        width: 110px;
+        height: 110px;
     }
 
     .about-card {
@@ -724,7 +747,6 @@ footer a:hover {
     border-color: var(--primary-color);
 }
 
-/* 프로필 이미지 크기 및 여백 조정 */
 #about .about-content img {
     width: 150px;
     height: 150px;
@@ -761,4 +783,42 @@ footer a:hover {
 
     background-color: transparent;
     object-fit: contain;
+}
+
+/* =========================
+   15. 스크롤 애니메이션
+   ========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+    border-color: #ef4444;
+}
+
+#project-status button {
+    margin-left: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
