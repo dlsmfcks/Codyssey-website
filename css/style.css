@@ -723,3 +723,14 @@ footer a:hover {
 
     border-color: var(--primary-color);
 }
+
+/* 프로필 이미지 크기 및 여백 조정 */
+#about .about-content img {
+    width: 150px;
+    height: 150px;
+    padding: 25px;
+
+    object-fit: contain;
+    object-position: center;
+    border-radius: 50%;
+}
