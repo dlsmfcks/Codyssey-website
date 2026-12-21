@@ -42,7 +42,8 @@ Codyssey-website/
 ├── images/
 │   ├── profile.png
 │   └── screenshots/
-│       ├── desktop.png
+│       ├── desktop1.png
+        ├── desktop2.png
 │       ├── mobile.png
 │       └── darkmode.png
 └── README.md
