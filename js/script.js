@@ -353,11 +353,9 @@ const escapeHTML = (value) => {
 
 const renderFilters = () => {
 
-    // 기존 필터 초기화
     projectFilters.innerHTML = '';
     projectFilters.hidden = true;
 
-    // 성공 상태이며 저장소가 있는 경우에만 생성
     if (
         projectState.status !== 'success' ||
         projectState.repositories.length === 0
@@ -365,7 +363,7 @@ const renderFilters = () => {
         return;
     }
 
-    // 저장소에서 언어 추출 및 중복 제거
+    // 저장소 언어 추출 및 중복 제거
     const languages = [
         ...new Set(
             projectState.repositories.map(
@@ -374,7 +372,6 @@ const renderFilters = () => {
         )
     ].sort();
 
-    // 전체 보기 옵션 추가
     const filters = [null, ...languages];
 
     projectFilters.hidden = false;
@@ -385,48 +382,49 @@ const renderFilters = () => {
 
         button.type = 'button';
         button.classList.add('filter-btn');
-
-        // null이면 전체, 아니면 해당 언어 표시
         button.textContent = language ?? '전체';
 
-        // 현재 선택된 버튼에 active 적용
-        if (selectedLanguage === language) {
-            button.classList.add('active');
-        }
+        // 버튼이 나타내는 언어 정보 저장
+        button.dataset.language = language ?? '';
 
-        button.setAttribute(
-            'aria-pressed',
-            selectedLanguage === language
-        );
+        const isActive = selectedLanguage === language;
 
-        // 필터 버튼 클릭 이벤트
-        button.addEventListener('click', () => {
+        button.classList.toggle('active', isActive);
+        button.setAttribute('aria-pressed', isActive);
 
-            // 선택된 언어 상태 변경
-            selectedLanguage = language;
-
-            // 기존 버튼의 선택 상태 초기화
-            const buttons = document.querySelectorAll(
-                '.filter-btn'
-            );
-
-            buttons.forEach((item) => {
-                item.classList.remove('active');
-                item.setAttribute('aria-pressed', 'false');
-            });
-
-            // 현재 버튼 활성화
-            button.classList.add('active');
-            button.setAttribute('aria-pressed', 'true');
-
-            // 선택된 언어에 맞춰 프로젝트 렌더링
-            renderProjects();
-        });
-
-        // 필터 영역에 버튼 추가
         projectFilters.appendChild(button);
     });
 };
+
+
+/* 이벤트 위임: 공통 부모 요소에서 클릭 이벤트 처리 */
+
+projectFilters.addEventListener('click', (event) => {
+
+    // 실제 클릭한 필터 버튼 확인
+    const button = event.target.closest('.filter-btn');
+
+    if (!button || !projectFilters.contains(button)) {
+        return;
+    }
+
+    // 선택된 언어 상태 변경
+    selectedLanguage = button.dataset.language || null;
+
+    // 모든 필터 버튼의 선택 상태 업데이트
+    const buttons = projectFilters.querySelectorAll('.filter-btn');
+
+    buttons.forEach((item) => {
+
+        const isActive = item === button;
+
+        item.classList.toggle('active', isActive);
+        item.setAttribute('aria-pressed', isActive);
+    });
+
+    // 변경된 상태에 따라 프로젝트 다시 렌더링
+    renderProjects();
+});
 
 
 /* =========================
