@@ -569,13 +569,9 @@ const loadProjects = async () => {
             throw new Error('Invalid repository data');
         }
 
-        // 코디세이 관련 저장소만 가져오기
         projectState = {
             status: 'success',
-            repositories: repositories.filter(
-                (repo) =>
-                    repo.name.toLowerCase().startsWith('codyssey-')
-            )
+            repositories: repositories
         };
 
     } catch (error) {
